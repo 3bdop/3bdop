@@ -1,0 +1,47 @@
+# Switch the profile README between the styles in ./styles
+# Run it from the Actions tab ("Switch README style" -> Run workflow),
+# or from a terminal:  gh workflow run switch-readme.yml -R 3bdop/3bdop -f style=pixel-studio
+name: Switch README style
+
+on:
+  workflow_dispatch:
+    inputs:
+      style:
+        description: "README style to make live"
+        required: true
+        type: choice
+        default: classic
+        options:
+          - classic
+          - neon-skyline
+          - title-sequence
+          - pixel-studio
+          - cinematic
+
+permissions:
+  contents: write
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy styles/${{ inputs.style }}.md to README.md
+        env:
+          STYLE: ${{ inputs.style }}
+        run: |
+          test -f "styles/$STYLE.md" || { echo "No such style: $STYLE"; exit 1; }
+          cp "styles/$STYLE.md" README.md
+          echo "$STYLE" > styles/ACTIVE
+
+      - name: Commit
+        env:
+          STYLE: ${{ inputs.style }}
+        run: |
+          git config user.name  "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add README.md styles/ACTIVE
+          git diff --cached --quiet && { echo "Already on $STYLE"; exit 0; }
+          git commit -m "README: switch to $STYLE style"
+          git push
