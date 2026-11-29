@@ -792,4 +792,52 @@ def render(data, outdir):
     ]
     for i, r in enumerate(_repos(data)):
         files.append(common.write(outdir, f"card-{i}.svg", card(r, i)))
+    return files + contact_files(data, outdir)
+
+
+# --------------------------------------------------------------------------- contact buttons
+ICON_IN = """
+bbbbbbbbbb
+bwwbbbbbbb
+bwwbbbbbbb
+bbbbbbbbbb
+bwwbwwwwbb
+bwwbwwbwwb
+bwwbwwbwwb
+bwwbwwbwwb
+bwwbwwbwwb
+bbbbbbbbbb
+"""
+ICON_MAIL = """
+wwwwwwwwwwww
+wpwwwwwwwwpw
+wwpwwwwwwpww
+wwwpwwwwpwww
+wwwwpppppwww
+wwwwwwwwwwww
+wwwwwwwwwwww
+wwwwwwwwwwww
+"""
+
+
+def button(key, label, handle, i):
+    W, H = 490, 96
+    accent = [CYAN, PINK][i % 2]
+    icon = (sprite(ICON_IN, 26, 22, 5, {"b": "#2f7bbf", "w": CREAM}) if key == "linkedin"
+            else sprite(ICON_MAIL, 22, 28, 5, {"w": CREAM, "p": PINK}))
+    parts = [pbox(4, 4, W - 12, H - 12, PANEL, accent, u=4, shadow="#00000066"),
+             icon,
+             text(96, 40, label.upper(), 13, accent, extra=' letter-spacing="2"'),
+             text(96, 64, handle, 17, CREAM),
+             text(W - 70, 56, "PRESS", 11, DIM, "end", ' letter-spacing="1"'),
+             f'<g class="blink">{rect(W - 56, 40, 6, 18, accent)}{rect(W - 50, 44, 6, 10, accent)}{rect(W - 44, 47, 6, 4, accent)}</g>']
+    style = BASE_STYLE + ("g.b{animation:bob 1.6s steps(2) infinite}"
+                          "@keyframes bob{50%{transform:translateY(2px)}}")
+    return common.svg(W, H, f'<g class="b">{"".join(parts)}</g>', f"{label}: {handle}", style)
+
+
+def contact_files(data, outdir):
+    files = [common.write(outdir, "header-contact.svg", header(data, "> Contact"))]
+    for i, (key, label, handle) in enumerate(common.contact_items(data)):
+        files.append(common.write(outdir, f"btn-{key}.svg", button(key, label, handle, i)))
     return files

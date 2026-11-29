@@ -2,7 +2,7 @@
 import datetime as dt
 import pathlib
 
-from common import SANS, MONO, esc, svg, write, recent_weeks
+from common import SANS, MONO, esc, svg, write, recent_weeks, contact_items
 
 # palette
 NAVY = "#070b1a"
@@ -384,31 +384,38 @@ def trail(data):
 
 # -------------------------------------------------------------- contact
 def contact(data):
-    W, H = 1000, 250
-    links = data["config"]["links"]
-    li = links["linkedin"].rstrip("/").split("/")[-1]
-    items = [("GH", "GitHub", f'github.com/{data["user"]["login"]}', TEAL),
-             ("in", "LinkedIn", f"in/{li}", SKY),
-             ("@", "Email", links["email"], ORCHID)]
+    W, H = 1000, 160
     body = [f"<defs>{frame_defs('c', W, H)}</defs>", aurora("c", W, H, .9)]
     body.append(kicker(W / 2, 54, "The next scene", "middle"))
     body.append(f'<text class="up" x="{W / 2}" y="98" text-anchor="middle" font-size="34" font-weight="800" '
                 f'letter-spacing="-.5" fill="{INK}">Let’s write the sequel together</text>')
     body.append(f'<text class="up" x="{W / 2}" y="128" text-anchor="middle" font-size="15" fill="{MUTED}" '
                 f'{delay(.15)}>Open to collaborations on AI, ML and full-stack products.</text>')
-    pw, gap = 270, 24
-    x0 = (W - 3 * pw - 2 * gap) / 2
-    for i, (mono, label, handle, col) in enumerate(items):
-        x, y = x0 + i * (pw + gap), 158
-        size = 14 if tw(handle, 14) < pw - 84 else 12
-        body.append(f'<g class="up" {delay(.3 + .12 * i)}>' + glass(x, y, pw, 58, rx=29)
-                    + f'<circle cx="{x + 29}" cy="{y + 29}" r="19" fill="{col}" fill-opacity=".18" stroke="{col}" '
-                    f'stroke-opacity=".7"/><text x="{x + 29}" y="{y + 34}" text-anchor="middle" font-size="13" '
-                    f'font-weight="800" fill="{col}">{esc(mono)}</text>'
-                    f'<text x="{x + 60}" y="{y + 25}" font-size="10.5" letter-spacing="2" font-weight="600" '
-                    f'fill="{MUTED}">{esc(label.upper())}</text>'
-                    f'<text class="mono" x="{x + 60}" y="{y + 44}" font-size="{size}" fill="{INK}">{esc(handle)}</text></g>')
-    return svg(W, H, "".join(body), "Contact: GitHub, LinkedIn, Email", BASE_CSS)
+    return svg(W, H, "".join(body), "The next scene: get in touch", BASE_CSS)
+
+
+def button(key, label, handle, i):
+    W, H = 490, 96
+    col = [SKY, ORCHID][i % 2]
+    mono = "in" if key == "linkedin" else "@"
+    uid = f"b{i}"
+    size = 19 if tw(handle, 19) < W - 170 else 15
+    body = [f"<defs>{frame_defs(uid, W, H, rx=48, blur=34)}"
+            f'<linearGradient id="{uid}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>',
+            aurora(uid, W, H, .8).replace('rx="24"', 'rx="48"'),
+            f'<g clip-path="url(#{uid}c)"><rect class="sw" x="-180" width="150" height="{H}" fill="url(#{uid}s)"/></g>',
+            f'<circle class="ring" cx="52" cy="{H/2}" r="27" fill="{col}" fill-opacity=".16" stroke="{col}" stroke-opacity=".8" stroke-width="1.5"/>',
+            f'<text x="52" y="{H/2 + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="{col}">{esc(mono)}</text>',
+            f'<text x="96" y="40" font-size="11" letter-spacing="3" font-weight="600" fill="{MUTED}">{esc(label.upper())}</text>',
+            f'<text class="mono" x="96" y="66" font-size="{size}" fill="{INK}">{esc(handle)}</text>',
+            f'<circle cx="{W-46}" cy="{H/2}" r="18" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".18"/>',
+            f'<path class="nudge" d="M{W-52} {H/2-6}l7 6l-7 6" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>']
+    css = BASE_CSS + (".sw{animation:sw 5s ease-in-out infinite}"
+                      f"@keyframes sw{{0%,55%{{transform:translateX(0)}}100%{{transform:translateX({W+220}px)}}}}"
+                      ".ring{animation:ring 3s ease-in-out infinite}@keyframes ring{50%{stroke-opacity:.25}}"
+                      ".nudge{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(3px)}}")
+    return svg(W, H, "".join(body), f"{label}: {handle}", css)
 
 
 # ---------------------------------------------------------------- markdown
@@ -420,9 +427,6 @@ def markdown(data):
     links = cfg["links"]
     repos = data["featured"][:4] or data["top_repos"][:4]
     focus = data["languages"][0]["name"] if data["languages"] else "—"
-    link_line = (f'<a href="{esc(links["github"])}">GitHub</a> &nbsp;·&nbsp; '
-                 f'<a href="{esc(links["linkedin"])}">LinkedIn</a> &nbsp;·&nbsp; '
-                 f'<a href="mailto:{esc(links["email"])}">Email</a>')
 
     def img(name, alt):
         return f'<img src="assets/cinematic/{name}.svg" width="100%" alt="{esc(alt)}" />'
@@ -433,7 +437,10 @@ def markdown(data):
         cells.append(f'<td width="25%" valign="top"><p><strong><a href="{esc(r["url"])}">{esc(r["name"])}</a>'
                      f'</strong></p><p>{esc(r["description"] or "Still in the edit.")}</p>'
                      f'<p><sub>{lang}★ {r["stars"]}</sub></p></td>')
-    when = data["generated_at"][:10]
+    buttons = " ".join(
+        f'<a href="{esc(links["linkedin"] if k == "linkedin" else "mailto:" + links["email"])}">'
+        f'<img src="assets/cinematic/btn-{k}.svg" width="49%" alt="{esc(l)}: {esc(h)}" /></a>'
+        for k, l, h in contact_items(data))
     return f"""<div align="center">
 
 <p><sub>AN EDITORIAL PROFILE · {esc(u["login"].upper())}</sub></p>
@@ -442,7 +449,6 @@ def markdown(data):
 
 <p><strong>{esc(cfg["role"])}</strong> · {esc(u["location"])}</p>
 <p><em>{esc(cfg["tagline"])}</em></p>
-<p>{link_line}</p>
 
 </div>
 
@@ -493,9 +499,7 @@ def markdown(data):
 
 {img("contact", "Get in touch")}
 
-<p>{link_line}</p>
-
-<p><sub>{esc(u["name"])} · cinematic cut · re-rendered daily from GitHub data · last render {when}</sub></p>
+{buttons}
 
 </div>
 """
@@ -506,5 +510,6 @@ def render(data, outdir):
     files = [write(outdir, f"{name}.svg", fn(data)) for name, fn in
              (("hero", hero), ("highlights", highlights), ("stack", stack),
               ("reel", reel), ("trail", trail), ("contact", contact))]
+    files += [write(outdir, f"btn-{k}.svg", button(k, l, h, i)) for i, (k, l, h) in enumerate(contact_items(data))]
     files.append(write(outdir.parent.parent / "styles", "cinematic.md", markdown(data)))
     return files

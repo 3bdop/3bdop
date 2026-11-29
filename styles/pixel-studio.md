@@ -1,13 +1,5 @@
 <img src="assets/pixel/room.svg" width="100%" alt="Abdulrahman's pixel studio" />
 
-<sub>Welcome to my studio. The window shows the live weather in Doha, the monitor scrolls my latest commits, and every book on the shelf is a language I write.</sub>
-
-<p align="center">
-  <a href="https://github.com/3bdop">GitHub</a> ·
-  <a href="https://www.linkedin.com/in/3bdop">LinkedIn</a> ·
-  <a href="mailto:amuhana22@gmail.com">Email</a>
-</p>
-
 <img src="assets/pixel/about.svg" width="100%" alt="About Abdulrahman: AI Engineer in Doha building ML-powered products end to end" />
 
 <img src="assets/pixel/hud.svg" width="100%" alt="Commits, pull requests, stars and streaks" />
@@ -21,4 +13,8 @@
 
 <img src="assets/pixel/log.svg" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
 
-<p align="center"><sub>Pixel Studio · redrawn every day from my GitHub activity</sub></p>
+<img src="assets/pixel/header-contact.svg" width="100%" alt="Contact" />
+
+<p align="center">
+<a href="https://www.linkedin.com/in/3bdop"><img src="assets/pixel/btn-linkedin.svg" width="49%" alt="LinkedIn: in/3bdop" /></a> <a href="mailto:amuhana22@gmail.com"><img src="assets/pixel/btn-email.svg" width="49%" alt="Email: amuhana22@gmail.com" /></a>
+</p>

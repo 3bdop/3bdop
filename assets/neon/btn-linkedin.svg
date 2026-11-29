@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="490" height="96" viewBox="0 0 490 96" role="img" aria-label="LinkedIn: in/3bdop"><title>LinkedIn: in/3bdop</title><style>
+text { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+.mono { font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade { animation: fadein .8s ease-out backwards; }
+.rise { animation: rise .7s ease-out backwards; }
+.sweep{animation:sweep 4.5s ease-in-out infinite}@keyframes sweep{0%,55%{transform:translateX(0)}100%{transform:translateX(690px)}}.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}.flick{animation:flick 3s steps(1) infinite}@keyframes flick{0%,100%{opacity:1}92%{opacity:.25}95%{opacity:1}97%{opacity:.4}}</style><defs>
+<filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1100" height="600">
+  <feGaussianBlur stdDeviation="3" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="softglow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1100" height="600">
+  <feGaussianBlur stdDeviation="1.6" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="bc"><rect x="2" y="2" width="486" height="92" rx="16"/></clipPath></defs><rect x="1.5" y="1.5" width="487" height="93" rx="16" fill="#120a22"/><rect x="1.5" y="1.5" width="487" height="93" rx="16" fill="none" stroke="#22f0ff" stroke-width="1.5" filter="url(#softglow)" opacity=".9"/><g stroke="#ffffff" stroke-opacity=".025"><path d="M24 0V96"/><path d="M48 0V96"/><path d="M72 0V96"/><path d="M96 0V96"/><path d="M120 0V96"/><path d="M144 0V96"/><path d="M168 0V96"/><path d="M192 0V96"/><path d="M216 0V96"/><path d="M240 0V96"/><path d="M264 0V96"/><path d="M288 0V96"/><path d="M312 0V96"/><path d="M336 0V96"/><path d="M360 0V96"/><path d="M384 0V96"/><path d="M408 0V96"/><path d="M432 0V96"/><path d="M456 0V96"/><path d="M480 0V96"/><path d="M0 24H490"/><path d="M0 48H490"/><path d="M0 72H490"/></g><g clip-path="url(#bc)"><rect class="sweep" x="-160" y="0" width="140" height="96" fill="url(#shine)"/></g><g class="pulse"><g filter="url(#softglow)" stroke="#22f0ff" stroke-width="2.2" fill="none" stroke-linecap="round"><rect x="28" y="30" width="36" height="36" rx="7"/><path d="M38 46v12M45 58v-12M45 50q3-4 6-4q5 0 5 6v6"/><circle cx="38" cy="40" r=".8" fill="#22f0ff"/></g></g><text class="mono" x="88" y="40" font-size="12" letter-spacing="3" fill="#22f0ff" filter="url(#softglow)">&gt; LINKEDIN</text><text x="88" y="68" font-size="21" font-weight="700" fill="#e9dcff">in/3bdop</text><text class="mono flick" x="462" y="56" font-size="22" text-anchor="end" fill="#22f0ff" filter="url(#glow)">→</text></svg>

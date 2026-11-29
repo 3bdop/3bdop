@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="490" height="104" viewBox="0 0 490 104" role="img" aria-label="NexusPlus"><title>NexusPlus</title><style>
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flicker { 0%,100% { opacity: .07; } 25% { opacity: .10; } 50% { opacity: .05; } 75% { opacity: .09; } }
+.grain { animation: flicker .35s steps(2) infinite; }
+.f { animation: fade 1.6s cubic-bezier(.2,.7,.2,1) backwards; transform-box: fill-box; }
+.o { animation: fadein 1.2s ease-out backwards; }
+.sh{animation:sh 5s ease-in-out infinite}@keyframes sh{0%,60%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(750px)}}.blink{animation:bl 2.2s ease-in-out infinite}@keyframes bl{50%{opacity:.35}}</style><defs>
+<linearGradient id="foilr0" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#1a140c"/><stop offset="1" stop-color="#0d0a07"/></linearGradient>
+<linearGradient id="goldr0" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fbe3a6"/><stop offset=".55" stop-color="#e0b25c"/><stop offset="1" stop-color="#9a6a24"/></linearGradient>
+<linearGradient id="shr0" x1="0" x2="1"><stop offset="0" stop-color="#fbe3a6" stop-opacity="0"/>
+  <stop offset=".5" stop-color="#fbe3a6" stop-opacity=".16"/><stop offset="1" stop-color="#fbe3a6" stop-opacity="0"/></linearGradient>
+<clipPath id="clr0"><path d="M14 4H476a10 10 0 0 0 10 10V42.0a10 10 0 0 0 0 20V90a10 10 0 0 0 -10 10H14a10 10 0 0 0 -10 -10V62.0a10 10 0 0 0 0 -20V14a10 10 0 0 0 10 -10Z"/></clipPath></defs><path d="M14 4H476a10 10 0 0 0 10 10V42.0a10 10 0 0 0 0 20V90a10 10 0 0 0 -10 10H14a10 10 0 0 0 -10 -10V62.0a10 10 0 0 0 0 -20V14a10 10 0 0 0 10 -10Z" fill="url(#foilr0)" stroke="url(#goldr0)" stroke-width="1.5"/><g clip-path="url(#clr0)"><rect class="sh" x="-200" y="0" width="160" height="104" fill="url(#shr0)" transform="skewX(-20)"/></g><line x1="378" y1="16" x2="378" y2="88" stroke="#9a6a24" stroke-width="1.5" stroke-dasharray="3 5"/><text x="30" y="38" font-family="Georgia,'Times New Roman',Times,serif" font-size="10" letter-spacing="3.5" fill="#e0b25c">NOW SHOWING · JAVASCRIPT</text><text x="30" y="66" font-family="Georgia,'Times New Roman',Times,serif" font-size="20" font-weight="700" fill="url(#goldr0)">NexusPlus</text><text x="30" y="86" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-size="12" fill="#a8977a">Capstone Project</text><text x="434.0" y="44" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="10" letter-spacing="4" fill="#e0b25c">ADMIT</text><text x="434.0" y="70" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="24" font-weight="700" fill="url(#goldr0)">ONE</text><text class="blink" x="434.0" y="88" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9" letter-spacing="2" fill="#a8977a">ENTER ›</text></svg>

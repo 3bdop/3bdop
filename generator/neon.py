@@ -342,4 +342,43 @@ def render(data, outdir):
              common.write(outdir, "log.svg", log(data))]
     for i, repo in enumerate(data["featured"][:4]):
         files.append(common.write(outdir, f"card-{i}.svg", card(repo, i)))
-    return files
+    return files + contact_files(data, outdir)
+
+
+# ---------------------------------------------------------------- contact buttons
+def _icon(key, x, y, color):
+    if key == "linkedin":
+        return (f'<g filter="url(#softglow)" stroke="{color}" stroke-width="2.2" fill="none" stroke-linecap="round">'
+                f'<rect x="{x}" y="{y}" width="36" height="36" rx="7"/>'
+                f'<path d="M{x+10} {y+16}v12M{x+17} {y+28}v-12M{x+17} {y+20}q3-4 6-4q5 0 5 6v6"/>'
+                f'<circle cx="{x+10}" cy="{y+10}" r=".8" fill="{color}"/></g>')
+    return (f'<g filter="url(#softglow)" stroke="{color}" stroke-width="2.2" fill="none" stroke-linejoin="round">'
+            f'<rect x="{x}" y="{y+4}" width="38" height="28" rx="4"/>'
+            f'<path d="M{x+2} {y+7}l17 13l17-13"/></g>')
+
+
+def button(key, label, handle, i):
+    W, H = 490, 96
+    color = [CYAN, MAGENTA][i % 2]
+    body = [f"<defs>{GLOW_DEFS}"
+            f'<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="bc"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16"/></clipPath></defs>',
+            panel(W, H, color),
+            grid_bg(W, H),
+            f'<g clip-path="url(#bc)"><rect class="sweep" x="-160" y="0" width="140" height="{H}" fill="url(#shine)"/></g>',
+            f'<g class="pulse">{_icon(key, 28, 30, color)}</g>',
+            f'<text class="mono" x="88" y="40" font-size="12" letter-spacing="3" fill="{color}" filter="url(#softglow)">&gt; {esc(label.upper())}</text>',
+            f'<text x="88" y="68" font-size="21" font-weight="700" fill="{TEXT}">{esc(handle)}</text>',
+            f'<text class="mono flick" x="{W-28}" y="56" font-size="22" text-anchor="end" fill="{color}" filter="url(#glow)">→</text>']
+    css = BASE_CSS + (
+        ".sweep{animation:sweep 4.5s ease-in-out infinite}"
+        f"@keyframes sweep{{0%,55%{{transform:translateX(0)}}100%{{transform:translateX({W+200}px)}}}}"
+        ".pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}"
+        ".flick{animation:flick 3s steps(1) infinite}@keyframes flick{0%,100%{opacity:1}92%{opacity:.25}95%{opacity:1}97%{opacity:.4}}")
+    return common.svg(W, H, "".join(body), f"{label}: {handle}", css)
+
+
+def contact_files(data, outdir):
+    return [common.write(outdir, f"btn-{k}.svg", button(k, l, h, i))
+            for i, (k, l, h) in enumerate(common.contact_items(data))]

@@ -43,3 +43,11 @@ def recent_weeks(data, n):
 
 def week_totals(data, n=52):
     return [sum(d["count"] for d in w) for w in recent_weeks(data, n)]
+
+
+def contact_items(data):
+    """(key, label, handle) for each contact button. GitHub is left out on purpose:
+    the README is already viewed on GitHub."""
+    links = data["config"]["links"]
+    li = links["linkedin"].rstrip("/").split("/")[-1]
+    return [("linkedin", "LinkedIn", f"in/{li}"), ("email", "Email", links["email"])]

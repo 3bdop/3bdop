@@ -285,4 +285,49 @@ def log(data):
 
 def render(data, outdir):
     return [write(outdir, f"{n}.svg", fn(data)) for n, fn in
-            [("title", title), ("about", about), ("credits", credits), ("stack", stack), ("log", log)]]
+            [("title", title), ("about", about), ("credits", credits), ("stack", stack), ("log", log)]
+            ] + ticket_files(data, outdir)
+
+
+# ---------------------------------------------------------------- tickets (clickable buttons)
+def ticket(uid, kicker, title, sub, w=490, h=104):
+    """A gold-foil cinema ticket stub with a perforated tear line and a slow shimmer."""
+    from common import SANS
+    stub = 112
+    notch = (f'M14 4H{w-14}a10 10 0 0 0 10 10V{h/2-10}a10 10 0 0 0 0 20V{h-14}a10 10 0 0 0 -10 10'
+             f'H14a10 10 0 0 0 -10 -10V{h/2+10}a10 10 0 0 0 0 -20V14a10 10 0 0 0 10 -10Z')
+    t_size = 20 if len(title) <= 26 else 16
+    body = [f"""<defs>
+<linearGradient id="foil{uid}" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#1a140c"/><stop offset="1" stop-color="#0d0a07"/></linearGradient>
+<linearGradient id="gold{uid}" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="{GOLD_HI}"/><stop offset=".55" stop-color="{GOLD}"/><stop offset="1" stop-color="{GOLD_LO}"/></linearGradient>
+<linearGradient id="sh{uid}" x1="0" x2="1"><stop offset="0" stop-color="{GOLD_HI}" stop-opacity="0"/>
+  <stop offset=".5" stop-color="{GOLD_HI}" stop-opacity=".16"/><stop offset="1" stop-color="{GOLD_HI}" stop-opacity="0"/></linearGradient>
+<clipPath id="cl{uid}"><path d="{notch}"/></clipPath></defs>""",
+            f'<path d="{notch}" fill="url(#foil{uid})" stroke="url(#gold{uid})" stroke-width="1.5"/>',
+            f'<g clip-path="url(#cl{uid})"><rect class="sh" x="-200" y="0" width="160" height="{h}" fill="url(#sh{uid})" transform="skewX(-20)"/></g>',
+            f'<line x1="{w-stub}" y1="16" x2="{w-stub}" y2="{h-16}" stroke="{GOLD_LO}" stroke-width="1.5" stroke-dasharray="3 5"/>',
+            f'<text x="30" y="38" font-family="{SERIF}" font-size="10" letter-spacing="3.5" fill="{GOLD}">{esc(clip(kicker.upper(), 30))}</text>',
+            f'<text x="30" y="{66 if sub else 72}" font-family="{SERIF}" font-size="{t_size}" font-weight="700" fill="url(#gold{uid})">{esc(clip(title, 34))}</text>']
+    if sub:
+        body.append(f'<text x="30" y="86" font-family="{SERIF}" font-style="italic" font-size="12" fill="{DIM}">{esc(clip(sub, 52))}</text>')
+    cx = w - stub / 2
+    body += [f'<text x="{cx}" y="44" text-anchor="middle" font-family="{SERIF}" font-size="10" letter-spacing="4" fill="{GOLD}">ADMIT</text>',
+             f'<text x="{cx}" y="70" text-anchor="middle" font-family="{SERIF}" font-size="24" font-weight="700" fill="url(#gold{uid})">ONE</text>',
+             f'<text class="blink" x="{cx}" y="88" text-anchor="middle" font-family="{SANS}" font-size="9" letter-spacing="2" fill="{DIM}">ENTER ›</text>']
+    css = BASE_CSS + (f".sh{{animation:sh 5s ease-in-out infinite}}@keyframes sh{{0%,60%{{transform:skewX(-20deg) translateX(0)}}100%{{transform:skewX(-20deg) translateX({w+260}px)}}}}"
+                      ".blink{animation:bl 2.2s ease-in-out infinite}@keyframes bl{50%{opacity:.35}}")
+    return svg(w, h, "".join(body), f"{title}", css)
+
+
+def ticket_files(data, outdir):
+    files = []
+    for i, r in enumerate(data["featured"][:4]):
+        files.append(write(outdir, f"ticket-{i}.svg",
+                           ticket(f"r{i}", f"Now showing · {r.get('language') or 'Code'}",
+                                  r["name"], r.get("description") or "Now in production.")))
+    from common import contact_items
+    for k, label, handle in contact_items(data):
+        files.append(write(outdir, f"btn-{k}.svg", ticket(k, f"Contact · {label}", handle, "")))
+    return files

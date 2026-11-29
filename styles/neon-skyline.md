@@ -2,8 +2,6 @@
   <img src="assets/neon/city.svg" width="100%" alt="Abdulrahman's year as a neon skyline" />
 </p>
 
-<p align="center"><sub>Every tower is a week of my contributions; the billboards are the languages I write most.</sub></p>
-
 <p align="center">
   <img src="assets/neon/about.svg" width="100%" alt="About Abdulrahman: AI Engineer, Doha, Qatar" />
 </p>
@@ -22,7 +20,5 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/3bdop">GitHub</a> · <a href="https://www.linkedin.com/in/3bdop">LinkedIn</a> · <a href="mailto:amuhana22@gmail.com">Email</a>
+<a href="https://www.linkedin.com/in/3bdop"><img src="assets/neon/btn-linkedin.svg" width="49%" alt="LinkedIn: in/3bdop" /></a> <a href="mailto:amuhana22@gmail.com"><img src="assets/neon/btn-email.svg" width="49%" alt="Email: amuhana22@gmail.com" /></a>
 </p>
-
-<p align="center"><sub>Neon Skyline · refreshed daily from my GitHub activity</sub></p>
