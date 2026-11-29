@@ -1,0 +1,29 @@
+{
+  "username": "3bdop",
+  "name": "Abdulrahman",
+  "role": "AI Engineer",
+  "location": "Doha, Qatar",
+  "tagline": "Building practical AI, from models to the apps people actually use.",
+  "about": "AI Engineer in Doha. I build ML-powered products end to end: models, APIs and the apps on top of them.",
+  "featured": [
+    "NexusPlus",
+    "HuroofAI",
+    "Library-Management-System",
+    "Gym-Management-System-API"
+  ],
+  "exclude_repos": [
+    "3bdop",
+    "sparkle-ig",
+    "dotfiles"
+  ],
+  "links": {
+    "github": "https://github.com/3bdop",
+    "linkedin": "https://www.linkedin.com/in/3bdop",
+    "email": "amuhana22@gmail.com"
+  },
+  "weather": {
+    "city": "Doha",
+    "lat": 25.2854,
+    "lon": 51.531
+  }
+}

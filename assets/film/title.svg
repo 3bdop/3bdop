@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="Abdulrahman in the opening titles of a film"><title>Abdulrahman in the opening titles of a film</title><style>
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flicker { 0%,100% { opacity: .07; } 25% { opacity: .10; } 50% { opacity: .05; } 75% { opacity: .09; } }
+.grain { animation: flicker .35s steps(2) infinite; }
+.f { animation: fade 1.6s cubic-bezier(.2,.7,.2,1) backwards; transform-box: fill-box; }
+.o { animation: fadein 1.2s ease-out backwards; }
+</style><defs>
+<linearGradient id="goldt" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fbe3a6"/><stop offset=".55" stop-color="#e0b25c"/><stop offset="1" stop-color="#9a6a24"/>
+</linearGradient>
+<radialGradient id="vigt" cx=".5" cy=".5" r=".75">
+  <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/>
+</radialGradient>
+<filter id="graint" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/>
+</filter>
+<filter id="glowt" x="-10%" y="-40%" width="120%" height="180%">
+  <feGaussianBlur stdDeviation="6" result="b"/>
+  <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 .7 0 0 0  0 0 .3 0 0  0 0 0 .55 0" result="g"/>
+  <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<clipPath id="framet"><rect width="1000" height="430" rx="12"/></clipPath>
+</defs><g clip-path="url(#framet)"><rect width="1000" height="430" fill="#08070a"/><text class="f" style="animation-delay:0.20s" x="500.0" y="92" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="13" letter-spacing="9" fill="#a8977a">3BDOP STUDIOS</text><text class="f" style="animation-delay:0.65s" x="500.0" y="116" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-size="14" letter-spacing="3" fill="#6b5d45">in association with GitHub, presents</text><text class="f" style="animation-delay:1.19s" x="500.0" y="221" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="96" font-weight="700" letter-spacing="7.7" fill="url(#goldt)" filter="url(#glowt)">ABDULRAHMAN</text><g class="o" style="animation-delay:1.73s"><line x1="233.75" y1="261.12" x2="303.75" y2="261.12" stroke="#9a6a24" stroke-width="1"/><line x1="696.25" y1="261.12" x2="766.25" y2="261.12" stroke="#9a6a24" stroke-width="1"/><text x="500.0" y="265.12" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="13" letter-spacing="6" fill="#e0b25c">AI ENGINEER · DOHA, QATAR</text></g><text class="f" style="animation-delay:2.18s" x="500.0" y="311" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="16" xml:space="preserve"><tspan fill="#6b5d45" font-style="italic">starring </tspan><tspan fill="#efe6d2" font-weight="700" letter-spacing="1">NexusPlus</tspan><tspan fill="#e0b25c" font-size="13">  ★ 0</tspan></text><text class="f" style="animation-delay:2.50s" x="500.0" y="334" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="16" xml:space="preserve"><tspan fill="#6b5d45" font-style="italic">starring </tspan><tspan fill="#efe6d2" font-weight="700" letter-spacing="1">HuroofAI</tspan><tspan fill="#e0b25c" font-size="13">  ★ 1</tspan></text><text class="f" style="animation-delay:2.81s" x="500.0" y="357" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="16" xml:space="preserve"><tspan fill="#6b5d45" font-style="italic">starring </tspan><tspan fill="#efe6d2" font-weight="700" letter-spacing="1">Library-Management-System</tspan><tspan fill="#e0b25c" font-size="13">  ★ 0</tspan></text><text class="f" style="animation-delay:3.13s" x="500.0" y="380" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="16" xml:space="preserve"><tspan fill="#6b5d45" font-style="italic">starring </tspan><tspan fill="#efe6d2" font-weight="700" letter-spacing="1">Gym-Management-System-API</tspan><tspan fill="#e0b25c" font-size="13">  ★ 0</tspan></text><rect width="1000" height="430" fill="url(#vigt)"/><rect class="grain" width="1000" height="430" filter="url(#graint)" opacity=".07"/><rect width="1000" height="34" fill="#000"/><rect y="396" width="1000" height="34" fill="#000"/></g><text x="24" y="417" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#6b5d45">163 contributions · 7 followers · ★ 1</text><text x="976" y="417" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#6b5d45">NOW SHOWING · 2026-11-29</text></svg>

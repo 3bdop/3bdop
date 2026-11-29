@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="210" viewBox="0 0 1000 210" role="img" aria-label="About Abdulrahman: AI Engineer in Doha. I build ML-powered products end to end: models, APIs and the apps on top of them."><title>About Abdulrahman: AI Engineer in Doha. I build ML-powered products end to end: models, APIs and the apps on top of them.</title><style>
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flicker { 0%,100% { opacity: .07; } 25% { opacity: .10; } 50% { opacity: .05; } 75% { opacity: .09; } }
+.grain { animation: flicker .35s steps(2) infinite; }
+.f { animation: fade 1.6s cubic-bezier(.2,.7,.2,1) backwards; transform-box: fill-box; }
+.o { animation: fadein 1.2s ease-out backwards; }
+</style><defs>
+<linearGradient id="golda" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fbe3a6"/><stop offset=".55" stop-color="#e0b25c"/><stop offset="1" stop-color="#9a6a24"/>
+</linearGradient>
+<radialGradient id="viga" cx=".5" cy=".5" r=".75">
+  <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/>
+</radialGradient>
+<filter id="graina" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/>
+</filter>
+<filter id="glowa" x="-10%" y="-40%" width="120%" height="180%">
+  <feGaussianBlur stdDeviation="6" result="b"/>
+  <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 .7 0 0 0  0 0 .3 0 0  0 0 0 .55 0" result="g"/>
+  <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<clipPath id="framea"><rect width="1000" height="210" rx="12"/></clipPath>
+</defs><g clip-path="url(#framea)"><rect width="1000" height="210" fill="#08070a"/><g class="o" style="animation-delay:0.20s"><line x1="349.68" y1="58" x2="419.68" y2="58" stroke="#9a6a24" stroke-width="1"/><line x1="580.3199999999999" y1="58" x2="650.3199999999999" y2="58" stroke="#9a6a24" stroke-width="1"/><text x="500.0" y="62" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="13" letter-spacing="8" fill="#e0b25c">SYNOPSIS</text></g><text class="f" style="animation-delay:0.65s" x="500.0" y="106" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-size="22" fill="#efe6d2">AI Engineer in Doha. I build ML-powered products end to end:</text><text class="f" style="animation-delay:0.88s" x="500.0" y="136" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-size="22" fill="#efe6d2">models, APIs and the apps on top of them.</text><text class="o" style="animation-delay:1.55s" x="500.0" y="170" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-size="14" xml:space="preserve"><tspan fill="#e0b25c" letter-spacing="3" font-size="11">SET IN  </tspan><tspan fill="#a8977a">Doha, Qatar</tspan><tspan fill="#6b5d45">     ·     </tspan><tspan fill="#e0b25c" letter-spacing="3" font-size="11">STUDIO  </tspan><tspan fill="#a8977a">EBLA</tspan><tspan fill="#6b5d45">     ·     </tspan><tspan fill="#e0b25c" letter-spacing="3" font-size="11">ROLE  </tspan><tspan fill="#a8977a">AI Engineer</tspan></text><rect width="1000" height="210" fill="url(#viga)"/><rect class="grain" width="1000" height="210" filter="url(#graina)" opacity=".07"/></g></svg>

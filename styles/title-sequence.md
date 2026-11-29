@@ -1,30 +1,19 @@
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/film-title?username=3bdop&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/film-title?username=3bdop&mode=dark&v=2026-11-11" width="100%" alt="Abdulrahman in the opening titles of a film" />
-</picture>
+<div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/film-about?username=3bdop&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/film-about?username=3bdop&mode=dark&v=2026-11-11" width="100%" alt="About Abdulrahman: AI Engineer" />
-</picture>
+<img src="assets/film/title.svg" width="100%" alt="Abdulrahman in the opening titles of a film" />
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/film-list?username=3bdop&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/film-list?username=3bdop&mode=dark&v=2026-11-11" width="100%" alt="Abdulrahman's projects by stars" />
-</picture>
+<img src="assets/film/about.svg" width="100%" alt="Synopsis: AI Engineer in Doha building ML-powered products end to end" />
 
-[HuroofAI](https://github.com/3bdop/HuroofAI) · [Qcombat](https://github.com/3bdop/Qcombat) · [NexusPlus](https://github.com/3bdop/NexusPlus) · [smart-avatar](https://github.com/3bdop/smart-avatar)
+<img src="assets/film/credits.svg" width="100%" alt="The cast: my projects, rolling like credits" />
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/film-stack?username=3bdop&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/film-stack?username=3bdop&mode=dark&v=2026-11-11" width="100%" alt="Languages: C#, Python, JavaScript, Jupyter Notebook, CSS, Shell" />
-</picture>
+[NexusPlus](https://github.com/3bdop/NexusPlus) · [HuroofAI](https://github.com/3bdop/HuroofAI) · [Library-Management-System](https://github.com/3bdop/Library-Management-System) · [Gym-Management-System-API](https://github.com/3bdop/Gym-Management-System-API)
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/film-log?username=3bdop&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/film-log?username=3bdop&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
-</picture>
+<img src="assets/film/stack.svg" width="100%" alt="Original score: the languages I write" />
+
+<img src="assets/film/log.svg" width="100%" alt="Box office: contributions, commits, streaks and the last 26 weeks" />
 
 <a href="https://github.com/3bdop">GitHub</a> · <a href="https://www.linkedin.com/in/3bdop">LinkedIn</a> · <a href="mailto:amuhana22@gmail.com">Email</a>
 
-<sub>Title Sequence · now showing · made with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub>
+<sub>Title Sequence · now showing · refreshed daily from my GitHub activity</sub>
+
+</div>

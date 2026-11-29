@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="490" height="150" viewBox="0 0 490 150" role="img" aria-label="HuroofAI: A mobile app that helps students who have some difficulties pronouncing Arabic letters"><title>HuroofAI: A mobile app that helps students who have some difficulties pronouncing Arabic letters</title><style>
+text { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; }
+.mono { font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade { animation: fadein .8s ease-out backwards; }
+.rise { animation: rise .7s ease-out backwards; }
+</style><defs>
+<filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1100" height="600">
+  <feGaussianBlur stdDeviation="3" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="softglow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1100" height="600">
+  <feGaussianBlur stdDeviation="1.6" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs><rect x="1.5" y="1.5" width="487" height="147" rx="14" fill="#120a22"/><rect x="1.5" y="1.5" width="487" height="147" rx="14" fill="none" stroke="#ff2bd6" stroke-width="1.5" filter="url(#softglow)" opacity=".9"/><path d="M24 22h28" stroke="#ff2bd6" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/><text x="24" y="54" font-size="20" font-weight="800" fill="#e9dcff">HuroofAI</text><text x="24" y="82" font-size="13.5" fill="#9a86c2">A mobile app that helps students who have some</text><text x="24" y="101" font-size="13.5" fill="#9a86c2">difficulties pronouncing Arabic letters</text><circle cx="30" cy="126" r="5" fill="#f1e05a"/><text x="42" y="130.5" class="mono" font-size="12.5" fill="#e9dcff">JavaScript</text><text x="466" y="130.5" text-anchor="end" class="mono" font-size="12.5" fill="#ff2bd6" filter="url(#softglow)">★ 1</text><text x="466" y="34" text-anchor="end" class="mono" font-size="11" fill="#9a86c2">#02</text></svg>
