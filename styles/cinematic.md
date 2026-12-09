@@ -14,7 +14,7 @@
 <table width="100%">
 <tr>
 <td width="58%" valign="top"><h3>Point of view</h3><blockquote>Building practical AI, from models to the apps people actually use.</blockquote><p><sub>AI Engineer in Doha. I build ML-powered products end to end: models, APIs and the apps on top of them.</sub></p></td>
-<td width="42%" valign="top"><p><code>THE PROFILE</code></p><p><sub>ROLE · AI Engineer<br />BASED · Doha, Qatar<br />FOCUS · Python</sub></p><p><strong>8</strong> public repos<br /><strong>242</strong> contributions this year<br /><strong>8</strong> followers</p></td>
+<td width="42%" valign="top"><p><code>THE PROFILE</code></p><p><sub>ROLE · AI Engineer<br />BASED · Doha, Qatar<br />FOCUS · Python</sub></p><p><strong>8</strong> public repos<br /><strong>243</strong> contributions this year<br /><strong>8</strong> followers</p></td>
 </tr>
 </table>
 
@@ -51,7 +51,7 @@
 
 <img src="assets/cinematic/trail.svg" width="100%" alt="Contribution trail for the last 26 weeks" />
 
-<p align="center"><sub>8 public projects · 1 stars · 242 contributions this year · best streak 11 days</sub></p>
+<p align="center"><sub>8 public projects · 1 stars · 243 contributions this year · best streak 11 days</sub></p>
 
 <p align="center"><sub>─────── ◇ ───────</sub></p>
 
